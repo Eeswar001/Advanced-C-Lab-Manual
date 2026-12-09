@@ -1,6 +1,6 @@
-EXP NO:11 C PROGRAM TO DISPLAY STACK ELEMENTS USING AN ARRAY.
+## EXP NO:11 C PROGRAM TO DISPLAY STACK ELEMENTS USING AN ARRAY.
 
-Aim:
+### Aim:
 To write a C program to display stack elements using an array.
 Algorithm:
 1.	Include Necessary Header Files
@@ -11,226 +11,183 @@ Algorithm:
 6.	Perform stack operations (push, pop, etc.).
 7.	Use the display function to visualize the stack's contents
  
-Program:
-```
-#include <stdio.h>
+### Program:
 
-int stack[100], top = -1;
-
-void push(int x) {
-    if (top == 99)
-        printf("Stack Overflow\n");
-    else
-        stack[++top] = x;
-}
-
-void pop() {
-    if (top == -1)
-        printf("Stack Underflow\n");
-    else
-        top--;
-}
-
-void display() {
-    int i;
-    if (top == -1)
-        printf("Stack is empty\n");
-    else {
-        printf("Stack elements:\n");
-        for (i = top; i >= 0; i--)
-            printf("%d ", stack[i]);
+```c
+float stack[100];
+int size=3,top=-1,i;
+void push (float data)
+{
+    if(top==size-1){
+        printf("stack is full\n");
+    }
+    else{
+        top+=1;
+        stack[top]=data;
     }
 }
-
-int main() {
-    push(10);
-    push(20);
-    push(30);
-
-    display();
-
-    return 0;
+void display()
+{
+     for(i=top;i>=0;i--)
+    {
+        printf("%.2f ",stack[i]);
+    }
+    if(top==-1)
+    {
+        printf("stack is empty\n");
+    }
+}
+void pop ()
+{
+    if(top==-1)
+    {
+        printf("stack is empty");
+    }
+    else
+    {
+        top=top-1;
+    }
+}
+void peek()
+{
+       printf("%.2f ",stack[top]);
 }
 ```
-Output:
-<img width="485" height="139" alt="image" src="https://github.com/user-attachments/assets/dd908854-113d-437b-993f-2f6fb4a5a686" />
 
-Result:
+### Output:
+
+<img width="1172" height="963" alt="image" src="https://github.com/user-attachments/assets/573c270a-97e2-4dc9-845a-35f3ad313d1a" />
+
+
+
+
+### Result:
 Thus, the program to display stack elements using an array is verified successfully.
  
+---
 
-EXP NO:12  PROGRAM TO PUSH THE GIVEN ELEMENT IN TO A STACK USING ARRAY.
-Aim:
+## EXP NO:12  PROGRAM TO PUSH THE GIVEN ELEMENT IN TO A STACK USING ARRAY.
+### Aim:
 To create a C program to push the given element in to a stack using array.
-Algorithm:
+### Algorithm:
 1.	Declare global variables for the stack size, top index, and the stack itself.
 2.	Define the push function to add a floating-point number to the stack.
 3.	Initialize the stack size, top index, and the stack itself.
 4.	Call the push function as needed.
  
-Program:
-```
-#include <stdio.h>
-
-#define MAX 100
-
-float stack[MAX];
-int top = -1;
-
-void push(float x) {
-    if (top == MAX - 1)
-        printf("Stack Overflow\n");
-    else {
-        top++;
-        stack[top] = x;
+### Program:
+```c
+int size=3,top=-1;
+float stack[100];
+void push (float data)
+{
+    if(top==size-1)
+    {
+        printf("stack is full\n");
+    }
+    else
+    {
+        top=top+1;
+        stack[top]=data;
     }
 }
-
-int main() {
-    float value;
-
-    printf("Enter value to push: ");
-    scanf("%f", &value);
-
-    push(value);
-
-    printf("Stack elements:\n");
-    for (int i = top; i >= 0; i--) {
-        printf("%.2f ", stack[i]);
-    }
-
-    return 0;
-}
 ```
-Output:
-<img width="473" height="285" alt="image" src="https://github.com/user-attachments/assets/00f291b3-fa7f-4adc-8379-004bacc66e6a" />
 
-Result:
+### Output:
+<img width="448" height="577" alt="image" src="https://github.com/user-attachments/assets/5ba5aff5-d17e-4dc5-94c8-acb16aeae560" />
+
+
+
+
+
+### Result:
 Thus, the program to push the given element in to a stack using array is verified successfully
 
-
+---
  
-EXP NO:13 C PROGRAM TO DISPLAY QUEUE ELEMENTS USING ARRAY.
-Aim:
+## EXP NO:13 C PROGRAM TO DISPLAY QUEUE ELEMENTS USING ARRAY.
+### Aim:
 To write a C program to display queue elements using array
 
-Algorithm:
+### Algorithm:
 1.	Declare global variables for the queue, rear, front, and iteration.
 2.	Define the display function to print the elements of the queue.
 3.	Initialize the queue, rear, and front as needed.
 4.	Call the display function and perform other queue operations as needed.
  
-Program:
-```
-#include <stdio.h>
+### Program:
 
-#define MAX 100
-
-int queue[MAX];
-int front = -1, rear = -1;
-
-void enqueue(int x) {
-    if (rear == MAX - 1)
-        printf("Queue Overflow\n");
-    else {
-        if (front == -1)
-            front = 0;
-        queue[++rear] = x;
+```c
+int front,rear;
+char queue[100];
+void display(){
+    if(front==-1||front>rear){
+        printf("No elements to display");
+    }
+    else{
+        for(int i=front;i<=rear;i++){
+            printf("%c\n",queue[i]);
+        }
     }
 }
-
-void display() {
-    int i;
-    if (front == -1)
-        printf("Queue is empty\n");
-    else {
-        printf("Queue elements:\n");
-        for (i = front; i <= rear; i++)
-            printf("%d ", queue[i]);
-    }
-}
-
-int main() {
-    enqueue(10);
-    enqueue(20);
-    enqueue(30);
-
-    display();
-
-    return 0;
-}
 ```
-Output:
-<img width="479" height="116" alt="image" src="https://github.com/user-attachments/assets/ad5e9456-cb74-4e6f-b3e1-db4dddc87453" />
 
-Result:
+### Output:
+<img width="682" height="578" alt="image" src="https://github.com/user-attachments/assets/2e87fbd6-e065-4e45-8ee4-060dee2a6032" />
+
+
+
+### Result:
 Thus, the program to display queue elements using array is verified successfully.
 
-
+---
  
-EXP NO:14 C PROGRAM TO INSERT ELEMENTS IN QUEUE USING ARRAY.
-Aim:
+## EXP NO:14 C PROGRAM TO INSERT ELEMENTS IN QUEUE USING ARRAY.
+### Aim:
 To write a C program to insert elements in queue using array.
 
-Algorithm:
+### Algorithm:
 1.	Declare global variables for the size, rear, front, and the queue itself.
 2.	Define the enqueue function to add a float to the queue.
 3.	Initialize the rear, front, and size of the queue as needed.
 4.	Call the enqueue function as needed.
 
-Program:
-```
-#include <stdio.h>
-
-#define MAX 100
-
-float queue[MAX];
-int front = -1, rear = -1;
-
-void enqueue(float x) {
-    if (rear == MAX - 1)
-        printf("Queue Overflow\n");
-    else {
-        if (front == -1)
-            front = 0;
-        queue[++rear] = x;
+### Program:
+```c
+int rear,front,size=3;
+int queue[50];
+void enqueue(int data) 
+{
+    if (rear<size)
+    {
+        if(front==-1)
+        front++;
+        rear++;
+        queue[rear]=data;
     }
-}
-
-int main() {
-    float value;
-
-    printf("Enter value to insert: ");
-    scanf("%f", &value);
-
-    enqueue(value);
-
-    printf("Queue elements:\n");
-    for (int i = front; i <= rear; i++) {
-        printf("%.2f ", queue[i]);
-    }
-
-    return 0;
+ 
 }
 ```
-Output:
-<img width="488" height="327" alt="image" src="https://github.com/user-attachments/assets/a3c0155d-901d-4e80-b188-12d6f1de3d2f" />
 
-Result:
+### Output:
+<img width="891" height="608" alt="image" src="https://github.com/user-attachments/assets/4f4b1af4-68dc-4b55-a840-779dbd093e6b" />
+
+
+### Result:
 Thus, the program to insert elements in queue using array is verified successfully.
 
 
-
+---
  
-EXP NO:15 C FUNCTION TO DELETE ELEMENTS IN QUEUE USING ARRAY
+## EXP NO:15 C FUNCTION TO DELETE ELEMENTS IN QUEUE USING ARRAY
 
 
 
-Aim:
+### Aim:
 
 To create a function in C that deletes an element from a queue implemented using an array.
 
-Algorithm:
+### Algorithm:
 
 1.	Check if the Queue is Empty
 o	If the front pointer is -1, it means the queue is empty, and there are no elements to delete. Print a message indicating that the queue is empty.
@@ -243,62 +200,24 @@ o	After deletion, check if the front pointer has passed the rear pointer (front 
 
 
 
-Program:
-```
-#include <stdio.h>
-
-#define MAX 100
-
-int queue[MAX];
-int front = -1, rear = -1;
-
-void enqueue(int x) {
-    if (rear == MAX - 1)
-        printf("Queue Overflow\n");
-    else {
-        if (front == -1)
-            front = 0;
-        queue[++rear] = x;
+### Program:
+```c
+int front, rear;
+void dequeue()
+{
+    if(front==-1||front>rear){
+        printf("No elements to display");
     }
-}
-
-void dequeue() {
-    if (front == -1)
-        printf("Queue is empty\n");
-    else {
-        printf("Deleted element: %d\n", queue[front]);
+    else{
         front++;
-        if (front > rear)
-            front = rear = -1;
     }
-}
-
-void display() {
-    if (front == -1)
-        printf("Queue is empty\n");
-    else {
-        for (int i = front; i <= rear; i++)
-            printf("%d ", queue[i]);
-    }
-}
-
-int main() {
-    enqueue(10);
-    enqueue(20);
-    enqueue(30);
-
-    display();
-    printf("\n");
-
-    dequeue();
-
-    display();
-
-    return 0;
 }
 ```
-Output:
-<img width="496" height="248" alt="image" src="https://github.com/user-attachments/assets/07ae0031-bcef-4c31-af69-da0b9f8ef5bd" />
 
-Result:
+### Output:
+<img width="740" height="706" alt="image" src="https://github.com/user-attachments/assets/4d087369-b66e-4972-b2e2-ebab74458f88" />
+
+
+
+### Result:
 Thus, the function that deletes an element from a queue implemented using an array is verified successfully.
